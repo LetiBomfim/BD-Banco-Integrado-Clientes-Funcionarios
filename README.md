@@ -52,9 +52,30 @@ Grava um RG e um comprovante de residência em PDF para cada cliente e o PDF do 
 
 ### 5. Aplicação
 
-> As telas estão em desenvolvimento.
+```bash
+cd app
+python main.py
+```
 
-Todos os funcionários de exemplo usam a senha **`senha123`**. Exemplo de login de gerente: `helena.vasconcelos`.
+Todos os funcionários de exemplo usam a senha **`senha123`**.
+
+| Login | Cargo | O que pode fazer |
+|---|---|---|
+| `helena.vasconcelos` | Gerente | Tudo, inclusive cadastrar, editar e excluir na Gestão de Equipe |
+| `matheus.nogueira` | Atendente | Todo o Atendimento; na Gestão de Equipe, só consulta |
+
+## Funcionalidades
+
+**Atendimento** (menu *Atendimento*)
+- Clientes, Documentos (com anexo em PDF), Contas e Tipos de Conta: cadastrar, pesquisar, editar e excluir.
+- Depósito / Saque: o saldo é atualizado por trigger, que recusa saque sem saldo e movimentação em conta bloqueada ou encerrada.
+- Conceder Empréstimo: usa a procedure `conceder_emprestimo`, que grava o empréstimo e credita o valor na conta. O trigger recusa se o funcionário estiver desligado ou sem as certificações exigidas.
+- Transações, Empréstimos e Extrato (`view_extrato_conta`): consulta.
+
+**Gestão de Equipe** (menu *Gestão de Equipe*)
+- Conformidade: painel da `view_conformidade_equipe`, com cores por situação e um botão que chama a procedure `atualizar_situacoes`.
+- Funcionários, Cargos, Certificações, Certificações exigidas por cargo, Certificações dos funcionários (com o PDF do certificado), Treinamentos e Participações.
+- Só gerentes cadastram, editam e excluem; os demais funcionários consultam.
 
 ## Camada de persistência
 
