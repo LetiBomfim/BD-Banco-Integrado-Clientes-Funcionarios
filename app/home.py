@@ -4,7 +4,7 @@ from tkinter import messagebox, ttk
 from dao import traduzir
 
 import telas_equipe as T
-from estilo import COR_CABECALHO, COR_CABECALHO_TEXTO, aplicar_estilo
+from estilo import COR_CABECALHO, COR_CABECALHO_TEXTO, aplicar_estilo, maximizar
 from tela_conformidade import PainelConformidade
 
 # (nome da aba, função que recebe o Notebook e devolve a tela)
@@ -32,7 +32,7 @@ class Home(tk.Tk):
     def __init__(self, funcionario, abas_extras=()):
         super().__init__()
         self.funcionario = funcionario
-        self.state("zoomed")
+        maximizar(self)
         self.voltar_ao_login = False
         self.abas_extras = list(abas_extras)
         self.telas = {}

@@ -3,14 +3,14 @@ from tkinter import messagebox, ttk
 
 from dao import FuncionarioDAO, traduzir
 
-from estilo import COR_CABECALHO, COR_CABECALHO_TEXTO, aplicar_estilo
+from estilo import COR_CABECALHO, COR_CABECALHO_TEXTO, aplicar_estilo, maximizar
 
 
 class Login(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Sistema Bancário de Gestão Interna - Login")
-        self.state("zoomed") 
+        maximizar(self)
         self.resizable(True, True)
         aplicar_estilo(self)
         self.funcionario = None
