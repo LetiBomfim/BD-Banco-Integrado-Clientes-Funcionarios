@@ -27,6 +27,13 @@ GRUPOS_MENU = [
     ["Treinamentos", "Participações"],
 ]
 
+GRUPOS_MENU_ATENDIMENTO = [
+    ["Clientes", "Documentos"],
+    ["Contas", "Tipos de Conta"],
+    ["Depósito / Saque", "Transações", "Extrato"],
+    ["Conceder Empréstimo", "Empréstimos"],
+]
+
 
 class Home(tk.Tk):
     def __init__(self, funcionario, abas_extras=()):
@@ -54,7 +61,8 @@ class Home(tk.Tk):
             self._adicionar_aba(nome, fabrica, restrita=True)
 
         self._criar_menu()
-        self.ir("Conformidade")
+        primeira_aba = self.abas_extras[0][0] if self.abas_extras else "Conformidade"
+        self.ir(primeira_aba)
         # só depois de montar tudo: ao trocar de aba, os dados são recarregados
         self.abas.bind("<<NotebookTabChanged>>", self._ao_trocar_de_aba)
 
@@ -91,6 +99,25 @@ class Home(tk.Tk):
         arquivo.add_command(label="Sair", command=self.destroy)
         barra.add_cascade(label="Arquivo", menu=arquivo)
         self.bind("<F5>", lambda _e: self.atualizar_atual())
+
+        if self.abas_extras:
+            menu_atend = tk.Menu(barra, tearoff=0)
+            for i, grupo in enumerate(GRUPOS_MENU_ATENDIMENTO):
+                if i > 0:
+                    menu_atend.add_separator()
+                for nome in grupo:
+                    if nome in self.telas:
+                        menu_atend.add_command(label=nome, command=lambda n=nome: self.ir(n))
+            barra.add_cascade(label="Atendimento", menu=menu_atend)
+
+        menu_equipe = tk.Menu(barra, tearoff=0)
+        for i, grupo in enumerate(GRUPOS_MENU):
+            if i > 0:
+                menu_equipe.add_separator()
+            for nome in grupo:
+                if nome in self.telas:
+                    menu_equipe.add_command(label=nome, command=lambda n=nome: self.ir(n))
+        barra.add_cascade(label="Gestão de Equipe", menu=menu_equipe)
 
         self.config(menu=barra)
 
